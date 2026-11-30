@@ -5,12 +5,16 @@ from django.urls import include, path
 from django.views.generic import RedirectView
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
+from config.health import healthz
+
 admin.site.site_header = "OJT Monitoring Administration"
 admin.site.site_title = "OJT Monitoring"
 admin.site.index_title = "Internship, attendance, and evaluation records"
 
 urlpatterns = [
     path("", RedirectView.as_view(pattern_name="dashboard"), name="home"),
+    path("healthz", healthz, name="healthz"),
+    path("healthz/", healthz, name="healthz-slash"),
     path("admin/", admin.site.urls),
     path("dashboard/", include("reports.urls")),
     path("api/auth/", include("accounts.auth_urls")),

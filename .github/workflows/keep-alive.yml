@@ -1,0 +1,23 @@
+name: Keep Render warm
+
+on:
+  schedule:
+    # Every 10 minutes — prevents free-tier spin-down / long loading screens.
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Boot / health check
+        env:
+          KEEP_ALIVE_URL: ${{ vars.KEEP_ALIVE_URL }}
+        run: |
+          if [ -z "$KEEP_ALIVE_URL" ]; then
+            echo "Set repository variable KEEP_ALIVE_URL to https://your-service.onrender.com"
+            exit 0
+          fi
+          curl -fsS --max-time 30 -A "ojt-monitor-booter/1.0" "$KEEP_ALIVE_URL/healthz"
+          echo
+          echo "Booter ping OK"
