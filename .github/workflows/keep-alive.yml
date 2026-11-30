@@ -12,12 +12,8 @@ jobs:
     steps:
       - name: Boot / health check
         env:
-          KEEP_ALIVE_URL: ${{ vars.KEEP_ALIVE_URL }}
+          KEEP_ALIVE_URL: ${{ vars.KEEP_ALIVE_URL || 'https://ojt-monitor-api-or.onrender.com' }}
         run: |
-          if [ -z "$KEEP_ALIVE_URL" ]; then
-            echo "Set repository variable KEEP_ALIVE_URL to https://your-service.onrender.com"
-            exit 0
-          fi
           curl -fsS --max-time 30 -A "ojt-monitor-booter/1.0" "$KEEP_ALIVE_URL/healthz"
           echo
           echo "Booter ping OK"
