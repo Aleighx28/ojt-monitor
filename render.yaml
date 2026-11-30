@@ -1,6 +1,7 @@
 databases:
   - name: ojt-monitor-db
     plan: free
+    region: oregon
     databaseName: ojtmonitor
     user: ojtmonitor
 
@@ -9,10 +10,10 @@ services:
     name: ojt-monitor-api
     runtime: python
     plan: free
-    region: singapore
+    region: oregon
     rootDir: backend
     buildCommand: chmod +x build.sh && ./build.sh
-    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+    startCommand: bash -c "python manage.py migrate --noinput && if [ \"${SEED_DEMO:-1}\" = \"1\" ]; then python manage.py seed_demo; fi && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT"
     healthCheckPath: /healthz
     envVars:
       - key: PYTHON_VERSION
