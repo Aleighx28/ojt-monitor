@@ -15,6 +15,8 @@ Notes:
 - Free web services sleep after idle time; the first request can be slow.
 - Uploaded media files on the free disk are ephemeral. Use Cloudinary/S3 for durable attachments later.
 - Set `SEED_DEMO=0` in Render env vars if you do not want demo accounts refreshed on each deploy.
+- Health check: `GET /healthz`
+- Keep-alive booter: `.github/workflows/keep-alive.yml` pings `/healthz` every 10 minutes so the free service stays warm (less loading/spin-up wait). After deploy, set the GitHub repo variable `KEEP_ALIVE_URL` to `https://<your-service>.onrender.com`.
 
 ## Local demonstration
 
