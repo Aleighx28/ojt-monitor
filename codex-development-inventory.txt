@@ -1,0 +1,128 @@
+Standalone skills reported enabled by the Codex app server
+C:\Users\Asus\.codex\skills\architecture-and-planning\SKILL.md
+C:\Users\Asus\.codex\skills\code-review-and-refactoring\SKILL.md
+C:\Users\Asus\.codex\skills\defensive-application-security\SKILL.md
+C:\Users\Asus\.codex\skills\developer-documentation\SKILL.md
+C:\Users\Asus\.codex\skills\frontend-design-and-accessibility\SKILL.md
+C:\Users\Asus\.codex\skills\git-ci-and-containers\SKILL.md
+C:\Users\Asus\.codex\skills\laravel-php\SKILL.md
+C:\Users\Asus\.codex\skills\nextjs\SKILL.md
+C:\Users\Asus\.codex\skills\performance-investigation\SKILL.md
+C:\Users\Asus\.codex\skills\playwright-e2e-tests\SKILL.md
+C:\Users\Asus\.codex\skills\python-django\SKILL.md
+C:\Users\Asus\.codex\skills\react-best-practices\SKILL.md
+C:\Users\Asus\.codex\skills\relational-database-design\SKILL.md
+C:\Users\Asus\.codex\skills\rest-api-engineering\SKILL.md
+C:\Users\Asus\.codex\skills\supabase-postgres-best-practices\SKILL.md
+C:\Users\Asus\.codex\skills\systematic-debugging\SKILL.md
+C:\Users\Asus\.codex\skills\test-driven-development\SKILL.md
+C:\Users\Asus\.codex\skills\typescript-tailwind\SKILL.md
+
+Plugin install paths and bundled skill entry points
+Context7 is recognized by the skill loader. The openai-curated bundle entry points below were verified on disk and were absent from the fresh skill inventory.
+build-web-apps (C:\Users\Asus\.codex\plugins\cache\openai-curated\build-web-apps\0722921d)
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\build-web-apps\0722921d\skills\frontend-app-builder\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\build-web-apps\0722921d\skills\frontend-testing-debugging\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\build-web-apps\0722921d\skills\react-best-practices\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\build-web-apps\0722921d\skills\shadcn-best-practices\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\build-web-apps\0722921d\skills\stripe-best-practices\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\build-web-apps\0722921d\skills\supabase-best-practices\SKILL.md
+cloudflare (C:\Users\Asus\.codex\plugins\cache\openai-curated\cloudflare\0722921d)
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\cloudflare\0722921d\skills\agents-sdk\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\cloudflare\0722921d\skills\building-ai-agent-on-cloudflare\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\cloudflare\0722921d\skills\building-mcp-server-on-cloudflare\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\cloudflare\0722921d\skills\cloudflare\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\cloudflare\0722921d\skills\durable-objects\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\cloudflare\0722921d\skills\sandbox-sdk\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\cloudflare\0722921d\skills\web-perf\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\cloudflare\0722921d\skills\workers-best-practices\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\cloudflare\0722921d\skills\wrangler\SKILL.md
+figma (C:\Users\Asus\.codex\plugins\cache\openai-curated\figma\0722921d)
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\figma\0722921d\skills\figma-code-connect\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\figma\0722921d\skills\figma-create-new-file\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\figma\0722921d\skills\figma-design-to-code\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\figma\0722921d\skills\figma-generate-design\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\figma\0722921d\skills\figma-generate-diagram\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\figma\0722921d\skills\figma-generate-library\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\figma\0722921d\skills\figma-implement-motion\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\figma\0722921d\skills\figma-swiftui\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\figma\0722921d\skills\figma-use\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\figma\0722921d\skills\figma-use-figjam\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\figma\0722921d\skills\figma-use-motion\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\figma\0722921d\skills\figma-use-slides\SKILL.md
+github (C:\Users\Asus\.codex\plugins\cache\openai-curated\github\0722921d)
+linear (C:\Users\Asus\.codex\plugins\cache\openai-curated\linear\0722921d)
+openai-developers (C:\Users\Asus\.codex\plugins\cache\openai-curated\openai-developers\0722921d)
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\openai-developers\0722921d\skills\agents-sdk\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\openai-developers\0722921d\skills\build-chatgpt-app\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\openai-developers\0722921d\skills\chatgpt-app-submission\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\openai-developers\0722921d\skills\openai-api-troubleshooting\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\openai-developers\0722921d\skills\openai-platform-api-key\SKILL.md
+sentry (C:\Users\Asus\.codex\plugins\cache\openai-curated\sentry\0722921d)
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\sentry\0722921d\skills\sentry\SKILL.md
+supabase (C:\Users\Asus\.codex\plugins\cache\openai-curated\supabase\0722921d)
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\supabase\0722921d\skills\supabase\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\supabase\0722921d\skills\supabase-postgres-best-practices\SKILL.md
+vercel (C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d)
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\agent-browser\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\agent-browser-verify\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\ai-elements\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\ai-gateway\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\ai-generation-persistence\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\ai-sdk\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\auth\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\bootstrap\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\cdn-caching\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\chat-sdk\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\cms\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\cron-jobs\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\deployments-cicd\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\email\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\env-vars\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\eve\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\geist\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\geistdocs\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\investigation-mode\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\json-render\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\knowledge-update\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\marketplace\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\micro\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\microfrontends\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\ncc\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\next-cache-components\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\next-forge\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\next-upgrade\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\nextjs\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\observability\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\payments\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\react-best-practices\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\routing-middleware\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\runtime-cache\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\satori\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\shadcn\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\sign-in-with-vercel\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\swr\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\turbopack\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\turborepo\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\v0-dev\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\vercel-agent\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\vercel-api\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\vercel-cli\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\vercel-connect\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\vercel-firewall\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\vercel-flags\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\vercel-functions\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\vercel-queues\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\vercel-sandbox\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\vercel-services\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\vercel-storage\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\verification\SKILL.md
+  C:\Users\Asus\.codex\plugins\cache\openai-curated\vercel\0722921d\skills\workflow\SKILL.md
+context7 (C:\Users\Asus\.codex\plugins\cache\context7-marketplace\context7\1.0.2)
+  C:\Users\Asus\.codex\plugins\cache\context7-marketplace\context7\1.0.2\skills\context7-mcp\SKILL.md
+
+Playwright MCP 0.0.86
+C:\Users\Asus\.codex\tools\playwright-mcp\node_modules\@playwright\mcp\cli.js
+
+Trivy 0.76.2 (checksum and local secret scan verified)
+C:\Users\Asus\.codex\tools\trivy\trivy.exe
