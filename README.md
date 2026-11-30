@@ -13,6 +13,16 @@ Location coordinates captured with attendance are supportive context for the rev
 | Intern | Flutter app |
 | Company supervisor | Flutter app |
 
+## Deploy on Render
+
+The project is Render-ready (`render.yaml`).
+
+1. Push this repo to GitHub.
+2. In Render: **New → Blueprint** → select the repo.
+3. After deploy, open `https://<service>.onrender.com/dashboard/`.
+4. Demo login: `coordinator` / `Coord@12345`
+5. In the Flutter app, set the server address to that HTTPS URL.
+
 ## Run the backend
 
 From `backend` in PowerShell:
