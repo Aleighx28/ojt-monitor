@@ -1,0 +1,59 @@
+{% extends "reports/base.html" %}
+{% block title %}Attendance report{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Reports</p>
+    <h1>Attendance</h1>
+    <p>Review submitted time records, validation status, and optional supportive coordinates.</p>
+  </div>
+</section>
+
+<p class="note">Captured coordinates are supportive context for the reviewer. They are not treated as proof that the student was at the workplace.</p>
+
+<form class="filters no-print" method="get">
+  <label>From <input type="date" name="date_from" value="{{ date_from|date:'Y-m-d' }}"></label>
+  <label>To <input type="date" name="date_to" value="{{ date_to|date:'Y-m-d' }}"></label>
+  <label>Status
+    <select name="status">
+      <option value="">All</option>
+      <option value="pending" {% if status == "pending" %}selected{% endif %}>Pending</option>
+      <option value="approved" {% if status == "approved" %}selected{% endif %}>Approved</option>
+      <option value="rejected" {% if status == "rejected" %}selected{% endif %}>Rejected</option>
+    </select>
+  </label>
+  <button type="submit">Filter</button>
+  <a class="button secondary" href="/dashboard/attendance.csv?{{ request.GET.urlencode }}">Download CSV</a>
+  <button class="ghost" type="button" onclick="window.print()">Print</button>
+</form>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Attendance records</h2>
+    <span class="muted">{{ rows|length }} row{{ rows|length|pluralize }}</span>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Student</th><th>Date</th><th>Time</th><th>Hours</th><th>Status</th><th>Location</th><th>Validated by</th></tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>
+          <div class="student-name">{{ row.student }}</div>
+          <span class="muted">{{ row.organization }}</span>
+        </td>
+        <td>{{ row.date|date:"M j, Y" }}</td>
+        <td>{{ row.time_in }} – {{ row.time_out }}</td>
+        <td><strong>{{ row.hours }}</strong></td>
+        <td><span class="status {{ row.status }}">{{ row.status }}</span></td>
+        <td>{% if row.has_location %}{{ row.latitude }}, {{ row.longitude }}{% else %}<span class="muted">Not captured</span>{% endif %}</td>
+        <td>{{ row.validated_by|default:"—" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7" class="empty">No attendance in this range.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

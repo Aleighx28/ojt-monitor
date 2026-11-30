@@ -1,0 +1,51 @@
+{% extends "reports/base.html" %}
+{% block title %}Missing submissions{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Reports</p>
+    <h1>Missing submissions</h1>
+    <p>Weekdays from {{ date_from|date:"M j, Y" }} to {{ date_to|date:"M j, Y" }} inside each active placement. A day counts as missing when no attendance or no accomplishment was filed.</p>
+  </div>
+</section>
+
+<form class="filters no-print" method="get">
+  <label>From <input type="date" name="date_from" value="{{ date_from|date:'Y-m-d' }}"></label>
+  <label>To <input type="date" name="date_to" value="{{ date_to|date:'Y-m-d' }}"></label>
+  <button type="submit">Filter</button>
+</form>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Gaps to follow up</h2>
+    <span class="muted">{{ rows|length }} student{{ rows|length|pluralize }}</span>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Student</th><th>Organization</th><th>Expected weekdays</th><th>Missing attendance</th><th>Missing accomplishments</th></tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>
+          <div class="student-name">{{ row.student }}</div>
+          <span class="muted">{{ row.student_id }}</span>
+        </td>
+        <td>{{ row.organization }}</td>
+        <td><strong>{{ row.expected_days }}</strong></td>
+        <td>
+          <strong>{{ row.missing_attendance_count }}</strong>
+          <br><span class="muted">{% for day in row.missing_attendance_dates %}{{ day|date:"M j" }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>
+        </td>
+        <td>
+          <strong>{{ row.missing_accomplishment_count }}</strong>
+          <br><span class="muted">{% for day in row.missing_accomplishment_dates %}{{ day|date:"M j" }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="empty">No missing weekday submissions in this range.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

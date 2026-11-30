@@ -1,0 +1,13 @@
+{% extends "reports/base.html" %}
+{% block title %}Mobile app required{% endblock %}
+{% block content %}
+<div class="login-wrap">
+  <section class="login-card">
+    <p class="eyebrow">Access note</p>
+    <h1>Use the mobile app</h1>
+    <p>Interns submit attendance and accomplishments in the Flutter app. Company supervisors validate those submissions and record evaluations there.</p>
+    <p>This dashboard is for administrators and internship coordinators.</p>
+    <form action="/dashboard/logout/" method="post">{% csrf_token %}<button type="submit">Log out</button></form>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "reports/base.html" %}
+{% block title %}Sign in · OJT Monitor{% endblock %}
+{% block content %}
+<div class="login-wrap">
+  <section class="login-card">
+    <p class="eyebrow">Coordinator access</p>
+    <h1>Welcome back</h1>
+    <p>Administrators and internship coordinators monitor placements here. Interns and company supervisors use the mobile app.</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Continue</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

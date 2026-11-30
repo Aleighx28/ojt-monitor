@@ -1,0 +1,128 @@
+{% extends "reports/base.html" %}
+{% load l10n %}
+{% block title %}Coordinator Overview · OJT Monitor{% endblock %}
+{% block content %}
+<header class="page-head overview-head">
+  <div>
+    <h1>Coordinator Overview</h1>
+    <p>Monitor placements, validated hours, and submissions that need review.</p>
+  </div>
+  <div class="actions no-print" aria-label="Dashboard actions">
+    <a class="button secondary" data-module-action href="{% url 'attendance-report' %}">Attendance report</a>
+    <a class="button secondary" data-module-action href="{% url 'missing-report' %}">Missing submissions</a>
+    <a class="button" href="{% url 'progress-csv' %}">Download progress CSV</a>
+  </div>
+</header>
+
+<section class="cards" aria-label="Placement metrics">
+  <button type="button" class="card metric" data-metric="active" aria-pressed="false" aria-controls="placements">
+    <span class="metric-icon success" aria-hidden="true">✓</span>
+    <span class="label">Active placements</span>
+    <strong>{{ active_placements }}</strong>
+    <span class="hint">Currently in progress</span>
+  </button>
+  <button type="button" class="card metric" data-metric="attendance" aria-pressed="false" aria-controls="placements">
+    <span class="metric-icon warning" aria-hidden="true">◷</span>
+    <span class="label">Pending attendance</span>
+    <strong class="warning">{{ pending_attendance }}</strong>
+    <span class="hint">Awaiting validation</span>
+  </button>
+  <button type="button" class="card metric" data-metric="reports" aria-pressed="false" aria-controls="placements">
+    <span class="metric-icon warning" aria-hidden="true">≡</span>
+    <span class="label">Pending reports</span>
+    <strong class="warning">{{ pending_accomplishments }}</strong>
+    <span class="hint">Daily accomplishments</span>
+  </button>
+  <button type="button" class="card metric" data-metric="hours" aria-pressed="false" aria-controls="placements">
+    <span class="metric-icon success" aria-hidden="true">↗</span>
+    <span class="label">Hours requirement met</span>
+    <strong>{{ meeting_hours }}</strong>
+    <span class="hint">Completed required hours</span>
+  </button>
+  <button type="button" class="card metric" data-metric="missing" aria-pressed="false" aria-controls="placements">
+    <span class="metric-icon danger" aria-hidden="true">!</span>
+    <span class="label">Missing submissions</span>
+    <strong class="danger">{{ missing_count }}</strong>
+    <span class="hint">Placements in reporting window</span>
+  </button>
+</section>
+
+<section class="panel" id="placements" aria-labelledby="placements-heading">
+  <div class="panel-head">
+    <h2 id="placements-heading">All placements</h2>
+    <span class="muted" id="placement-count" role="status">{{ rows|length }} record{{ rows|length|pluralize }}</span>
+  </div>
+  <div class="table-toolbar no-print">
+    <label class="placement-search">Search placements
+      <span class="search-control">
+        <input id="placement-search" type="search" placeholder="Student name, ID, or organization" aria-controls="placement-table">
+        <kbd class="search-key" aria-hidden="true" hidden>/</kbd>
+      </span>
+    </label>
+    <div class="status-filters" role="group" aria-label="Placement status">
+      <button type="button" data-status="" aria-pressed="true">All</button>
+      <button type="button" data-status="active" aria-pressed="false">Active</button>
+      <button type="button" data-status="pending" aria-pressed="false">Pending</button>
+      <button type="button" data-status="completed" aria-pressed="false">Completed</button>
+    </div>
+    <button class="ghost" type="button" id="clear-placement-filters" hidden>Clear filters</button>
+  </div>
+  <div class="table-scroll" role="region" aria-label="Placement results" tabindex="0">
+    <table id="placement-table">
+      <thead>
+        <tr>
+          <th scope="col">Student</th><th scope="col">Organization</th><th scope="col">Status</th>
+          <th scope="col">Hours</th><th scope="col">Progress</th><th scope="col">Waiting</th>
+          <th scope="col">Evaluation</th><th scope="col" class="row-action no-print">Record</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for row in rows %}
+        <tr data-placement data-status="{{ row.status }}" data-search="{{ row.student }} {{ row.student_id }} {{ row.organization }}"
+            data-attendance="{{ row.pending_attendance|unlocalize }}" data-reports="{{ row.pending_accomplishments|unlocalize }}"
+            data-hours="{{ row.is_complete|yesno:'true,false' }}" data-missing="{% if row.placement_id in missing_placement_ids %}true{% else %}false{% endif %}">
+          <td><div class="student-name">{{ row.student }}</div><span class="muted">{{ row.student_id }} · {{ row.course }}</span></td>
+          <td><div class="org-name">{{ row.organization }}</div><span class="muted">{{ row.supervisor }}</span></td>
+          <td><span class="status {{ row.status }}">{{ row.status }}</span></td>
+          <td><strong>{{ row.validated_hours }}</strong> / {{ row.required_hours }}<br><span class="muted">{{ row.remaining_hours }} remaining</span></td>
+          <td class="progress-cell">
+            <div class="progress-row">
+              <progress aria-label="Hours completion for {{ row.student }}" max="100" value="{{ row.completion_percentage|unlocalize }}"></progress>
+              <strong>{{ row.completion_percentage }}%</strong>
+            </div>
+          </td>
+          <td>{{ row.pending_attendance }} attendance<br>{{ row.pending_accomplishments }} reports</td>
+          <td>{{ row.final_assessment|default:"—" }}{% if row.overall_rating %}<br><span class="muted">{{ row.overall_rating }} / 5</span>{% endif %}</td>
+          <td class="row-action no-print">
+            <button class="ghost view-placement" type="button" data-dialog="placement-{{ row.placement_id|unlocalize }}" aria-label="View placement for {{ row.student }}">View</button>
+            <dialog id="placement-{{ row.placement_id|unlocalize }}" aria-labelledby="student-{{ row.placement_id|unlocalize }}">
+              <form method="dialog" class="dialog-head">
+                <h2 id="student-{{ row.placement_id|unlocalize }}">{{ row.student }}</h2>
+                <button type="submit" class="ghost" autofocus>Close</button>
+              </form>
+              <dl class="record-details">
+                <dt>Student ID</dt><dd>{{ row.student_id }}</dd>
+                <dt>Course</dt><dd>{{ row.course }}</dd>
+                <dt>Organization</dt><dd>{{ row.organization }}</dd>
+                <dt>Supervisor</dt><dd>{{ row.supervisor }}</dd>
+                <dt>Status</dt><dd><span class="status {{ row.status }}">{{ row.status }}</span></dd>
+                <dt>Placement dates</dt><dd>{{ row.start_date }} – {{ row.end_date }}</dd>
+                <dt>Validated / required hours</dt><dd>{{ row.validated_hours }} / {{ row.required_hours }}</dd>
+                <dt>Remaining hours</dt><dd>{{ row.remaining_hours }}</dd>
+                <dt>Progress</dt><dd>{{ row.completion_percentage }}%</dd>
+                <dt>Pending submissions</dt><dd>{{ row.pending_attendance }} attendance · {{ row.pending_accomplishments }} reports</dd>
+                <dt>Evaluation</dt><dd>{{ row.final_assessment|default:"—" }}{% if row.overall_rating %} · {{ row.overall_rating }} / 5{% endif %}</dd>
+              </dl>
+            </dialog>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="8" class="empty">No placements yet.</td></tr>
+      {% endfor %}
+        <tr id="no-placement-matches" hidden><td colspan="8" class="empty">No placements match these filters.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% endblock %}
