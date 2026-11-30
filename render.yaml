@@ -1,5 +1,5 @@
 databases:
-  - name: ojt-monitor-db
+  - name: ojt-monitor-db-qhu9
     plan: free
     region: oregon
     databaseName: ojtmonitor
@@ -7,7 +7,7 @@ databases:
 
 services:
   - type: web
-    name: ojt-monitor-api
+    name: ojt-monitor-api-or
     runtime: python
     plan: free
     region: oregon
@@ -28,5 +28,5 @@ services:
         value: "1"
       - key: DATABASE_URL
         fromDatabase:
-          name: ojt-monitor-db
+          name: ojt-monitor-db-qhu9
           property: connectionString
