@@ -234,3 +234,8 @@ MAX_DAILY_HOURS = 12
 MAX_UPLOAD_MB = 4 if ON_VERCEL else 5
 MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
 ALLOWED_ATTACHMENT_EXTENSIONS = {".pdf", ".png", ".jpg", ".jpeg", ".doc", ".docx"}
+ANDROID_APK_DOWNLOAD_URL = os.getenv(
+    "ANDROID_APK_DOWNLOAD_URL",
+    "https://xksnvtmnvcfruxsz.public.blob.vercel-storage.com/releases/ojt-monitor.apk?download=1",
+)
+WEB_APP_URL = os.getenv("WEB_APP_URL", "https://ojt-monitor-web.vercel.app/")

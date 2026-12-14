@@ -333,6 +333,7 @@
       <a data-module-link href="{% url 'evaluation-report' %}"{% if request.resolver_match.url_name == 'evaluation-report' %} class="active" aria-current="page"{% endif %}>Evaluations</a>
       <a data-module-link href="{% url 'missing-report' %}"{% if request.resolver_match.url_name == 'missing-report' %} class="active" aria-current="page"{% endif %}>Missing</a>
       <a href="/admin/">Records</a>
+      <a href="{% url 'download-apk' %}">Download APK</a>
     </nav>
     <div class="account no-print"><span class="account-name">{{ user.get_full_name|default:user.username }}</span><form action="{% url 'dashboard-logout' %}" method="post">{% csrf_token %}<button class="logout ghost" type="submit"><span aria-hidden="true">↪</span> Log out</button></form></div>
     {% endif %}

@@ -11,6 +11,12 @@
       {{ form.as_p }}
       <button type="submit">Continue</button>
     </form>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 16px;">
+    <p style="margin:0 0 10px;font-size:.9rem;color:var(--muted);">Intern or company supervisor?</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="button" href="{% url 'download-apk' %}" style="flex:1;text-align:center;">Download Android App (.apk)</a>
+      <a class="button ghost" href="https://ojt-monitor-web.vercel.app/" target="_blank" rel="noopener" style="flex:1;text-align:center;">Open Web App</a>
+    </div>
   </section>
 </div>
 {% endblock %}

@@ -13,6 +13,8 @@ admin.site.index_title = "Internship, attendance, and evaluation records"
 
 urlpatterns = [
     path("", RedirectView.as_view(pattern_name="dashboard"), name="home"),
+    path("download/", RedirectView.as_view(url=settings.ANDROID_APK_DOWNLOAD_URL, permanent=False), name="download-apk"),
+    path("download/apk/", RedirectView.as_view(url=settings.ANDROID_APK_DOWNLOAD_URL, permanent=False), name="download-apk-alias"),
     path("healthz", healthz, name="healthz"),
     path("healthz/", healthz, name="healthz-slash"),
     path("admin/", admin.site.urls),
