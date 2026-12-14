@@ -1,19 +1,16 @@
-name: Keep Render warm
+name: Health Check
 
 on:
-  schedule:
-    # Every 10 minutes — prevents free-tier spin-down / long loading screens.
-    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Boot / health check
+      - name: Check Vercel API health
         env:
-          KEEP_ALIVE_URL: ${{ vars.KEEP_ALIVE_URL || 'https://ojt-monitor-api-or.onrender.com' }}
+          API_URL: ${{ vars.OJT_API_URL || 'https://ojt-monitor-api.vercel.app' }}
         run: |
-          curl -fsS --max-time 30 -A "ojt-monitor-booter/1.0" "$KEEP_ALIVE_URL/healthz"
+          curl -fsS --max-time 30 -A "ojt-monitor-healthcheck/1.0" "$API_URL/healthz"
           echo
-          echo "Booter ping OK"
+          echo "Health check OK"

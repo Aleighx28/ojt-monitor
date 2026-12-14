@@ -36,12 +36,12 @@ String describeApiError(dynamic body) {
 }
 
 class Session {
+  /// Live Vercel API. Override locally with --dart-define=OJT_API_URL=...
+  static const productionBaseUrl = 'https://ojt-monitor-api.vercel.app';
   static final defaultBaseUrl =
       const String.fromEnvironment('OJT_API_URL', defaultValue: '').isNotEmpty
       ? const String.fromEnvironment('OJT_API_URL')
-      : !kIsWeb && defaultTargetPlatform == TargetPlatform.android
-      ? (kReleaseMode ? '' : 'http://10.0.2.2:8000')
-      : 'http://127.0.0.1:8000';
+      : productionBaseUrl;
   static const _storage = FlutterSecureStorage();
   static const _refreshKey = 'ojt_secure_refresh';
   String baseUrl = defaultBaseUrl;
@@ -50,7 +50,9 @@ class Session {
 
   Future<void> load() async {
     final prefs = await SharedPreferences.getInstance();
-    baseUrl = prefs.getString('ojt_base_url') ?? baseUrl;
+    // Always use the baked-in API so users never enter a server address.
+    baseUrl = defaultBaseUrl;
+    await prefs.setString('ojt_base_url', baseUrl);
     if (prefs.containsKey('ojt_access')) await prefs.remove('ojt_access');
     if (prefs.containsKey('ojt_refresh')) await prefs.remove('ojt_refresh');
     if (isValidBaseUrl(baseUrl)) {

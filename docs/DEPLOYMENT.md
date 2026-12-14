@@ -1,6 +1,46 @@
 # Deployment
 
-## Render (recommended cloud host)
+## Vercel hosting
+
+### 1. Backend (`backend/` → `ojt-monitor-api`)
+
+The Django backend is deployed to Vercel at `https://ojt-monitor-api.vercel.app` with **Root Directory** set to `backend`. Vercel detects Django from `manage.py`, uses Python 3.14 from `.python-version`, and collects static assets during the build.
+
+Connected services & environment variables:
+
+| Variable | Value |
+| --- | --- |
+| `SECRET_KEY` | Random Django signing key (encrypted) |
+| `DATABASE_URL` / `DATABASE_URL_UNPOOLED` | Neon PostgreSQL (Singapore `sin1`) |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob store `ojt-monitor-media` (public, `sin1`) |
+| `VERCEL_BLOB_ACCESS` | `public` |
+| `CORS_ALLOW_ALL_ORIGINS` | `1` |
+| `DB_SSL_REQUIRE` | `1` |
+
+To run migrations against Neon Postgres from `backend/`:
+
+```powershell
+$env:DATABASE_URL="<DATABASE_URL_UNPOOLED>"
+$env:DB_SSL_REQUIRE="1"
+python manage.py migrate --noinput
+```
+
+### 2. Flutter Web App (`mobile/` → `ojt-monitor-web`)
+
+The Flutter web app is deployed to Vercel at `https://ojt-monitor-web.vercel.app` with **Root Directory** set to `mobile`, using `mobile/vercel.json` and `mobile/scripts/vercel-build.sh`. Set `OJT_API_URL=https://ojt-monitor-api.vercel.app` in the Vercel project environment.
+
+### 3. Android APK
+
+Rebuild the release APK targeting the Vercel backend:
+
+```powershell
+cd mobile
+flutter build apk --release --dart-define=OJT_API_URL=https://ojt-monitor-api.vercel.app
+```
+
+Vercel uses a 4 MiB app file upload limit to leave room for multipart overhead within its default 4.5 MB request limit. [Vercel Functions limits](https://vercel.com/docs/functions/limitations)
+
+## Render
 
 The repo includes `render.yaml` for a free web service + PostgreSQL.
 

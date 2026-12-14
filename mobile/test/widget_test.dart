@@ -62,7 +62,7 @@ void main() {
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({
-      'ojt_base_url': 'http://192.0.2.1:8000',
+      'ojt_base_url': 'https://ojt-monitor-api.vercel.app',
     });
     await tester.runAsync(SharedPreferences.getInstance);
     const channel = MethodChannel(
@@ -139,7 +139,7 @@ void main() {
       MaterialApp(
         theme: buildOjtTheme(),
         home: LoginScreen(
-          initialBaseUrl: 'http://127.0.0.1:8000',
+          initialBaseUrl: 'https://ojt-monitor-api.vercel.app',
           onSubmit: (baseUrl, username, password) async {
             return UserAccount(
               fullName: 'Ana Reyes',
@@ -163,15 +163,11 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: LoginScreen(
-            initialBaseUrl: 'http://10.0.2.2:8000',
+            initialBaseUrl: 'https://ojt-monitor-api.vercel.app',
             onSubmit: (_, _, _) async => throw StateError('Unexpected sign-in'),
           ),
         ),
       );
-      final next = find.text('Sign in');
-      await tester.scrollUntilVisible(next.hitTestable(), 100);
-      await tester.tap(next);
-      await tester.pumpAndSettle();
       final submit = find.widgetWithText(FilledButton, 'Continue');
       await tester.scrollUntilVisible(
         submit.hitTestable(),

@@ -13,15 +13,19 @@ Location coordinates captured with attendance are supportive context for the rev
 | Intern | Flutter app |
 | Company supervisor | Flutter app |
 
-## Deploy on Render
+## Hosting on Vercel
 
-The project is Render-ready (`render.yaml`).
+Both the Django backend and the Flutter web app are hosted on Vercel:
 
-1. Push this repo to GitHub.
-2. In Render: **New → Blueprint** → select the repo.
-3. After deploy, open `https://<service>.onrender.com/dashboard/`.
-4. Demo login: `coordinator` / `Coord@12345`
-5. In the Flutter app, set the server address to that HTTPS URL.
+- **Backend API & Coordinator Dashboard** (`backend/` → Vercel project `ojt-monitor-api`, Neon Postgres + Vercel Blob):
+  - Dashboard: https://ojt-monitor-api.vercel.app/dashboard/
+  - Admin: https://ojt-monitor-api.vercel.app/admin/
+  - API docs: https://ojt-monitor-api.vercel.app/api/docs/
+  - Health check: https://ojt-monitor-api.vercel.app/healthz
+- **Flutter Web App** (`mobile/` → Vercel project `ojt-monitor-web`):
+  - Web app: https://ojt-monitor-web.vercel.app/
+- Demo coordinator login: `coordinator` / `Coord@12345`
+- Mobile Android APK defaults to `https://ojt-monitor-api.vercel.app` (override with `--dart-define=OJT_API_URL=...`).
 
 ## Run the backend
 
