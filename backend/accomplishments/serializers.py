@@ -97,5 +97,5 @@ class AttachmentUploadSerializer(serializers.Serializer):
         if extension not in settings.ALLOWED_ATTACHMENT_EXTENSIONS:
             raise serializers.ValidationError("Allowed files are PDF, PNG, JPG, DOC, and DOCX.")
         if upload.size > settings.MAX_UPLOAD_BYTES:
-            raise serializers.ValidationError("File must be 5 MB or smaller.")
+            raise serializers.ValidationError(f"File must be {settings.MAX_UPLOAD_MB} MB or smaller.")
         return upload

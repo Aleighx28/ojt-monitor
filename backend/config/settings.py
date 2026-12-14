@@ -9,8 +9,12 @@ load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-ojt-monitor-change-this-key-before-any-deployment")
-DEBUG = os.getenv("DEBUG", "1") == "1"
+ON_VERCEL = os.getenv("VERCEL") == "1"
+SECRET_KEY = os.getenv("SECRET_KEY", "")
+if ON_VERCEL and not SECRET_KEY:
+    raise RuntimeError("Set SECRET_KEY in the Vercel project environment.")
+SECRET_KEY = SECRET_KEY or "dev-only-ojt-monitor-change-this-key-before-any-deployment"
+DEBUG = not ON_VERCEL and os.getenv("DEBUG", "1") == "1"
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
@@ -21,13 +25,19 @@ CSRF_TRUSTED_ORIGINS = [
     for origin in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",")
     if origin.strip()
 ]
-RENDER_EXTERNAL_HOSTNAME = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip()
-if RENDER_EXTERNAL_HOSTNAME:
-    if RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
-        ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
-    render_origin = f"https://{RENDER_EXTERNAL_HOSTNAME}"
-    if render_origin not in CSRF_TRUSTED_ORIGINS:
-        CSRF_TRUSTED_ORIGINS.append(render_origin)
+for hostname_var in (
+    "RENDER_EXTERNAL_HOSTNAME",
+    "VERCEL_URL",
+    "VERCEL_PROJECT_PRODUCTION_URL",
+    "VERCEL_BRANCH_URL",
+):
+    hostname = os.getenv(hostname_var, "").strip()
+    if hostname:
+        if hostname not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(hostname)
+        origin = f"https://{hostname}"
+        if origin not in CSRF_TRUSTED_ORIGINS:
+            CSRF_TRUSTED_ORIGINS.append(origin)
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -81,13 +91,15 @@ TEMPLATES = [
     }
 ]
 
-DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+DATABASE_URL = (os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL") or "").strip()
+if ON_VERCEL and not DATABASE_URL.startswith(("postgresql://", "postgres://")):
+    raise RuntimeError("Set DATABASE_URL (or POSTGRES_URL) to a persistent PostgreSQL connection on Vercel.")
 DB_ENGINE = os.getenv("DB_ENGINE", "sqlite").strip().lower()
 if DATABASE_URL:
     DATABASES = {
         "default": dj_database_url.parse(
             DATABASE_URL,
-            conn_max_age=600,
+            conn_max_age=0 if ON_VERCEL else 600,
             ssl_require=os.getenv("DB_SSL_REQUIRE", "1" if not DEBUG else "0") == "1",
         )
     }
@@ -127,18 +139,50 @@ TIME_ZONE = "Asia/Manila"
 USE_I18N = True
 USE_TZ = True
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STORAGES = {
     "default": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
     },
     "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+        "BACKEND": (
+            "django.contrib.staticfiles.storage.StaticFilesStorage"
+            if ON_VERCEL
+            else "whitenoise.storage.CompressedStaticFilesStorage"
+        ),
     },
 }
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
+blob_configured = bool(
+    os.getenv("BLOB_READ_WRITE_TOKEN", "").strip()
+    or os.getenv("BLOB_STORE_ID", "").strip()
+)
+media_bucket = os.getenv("OJT_MEDIA_BUCKET", "").strip()
+if blob_configured:
+    STORAGES["default"] = {
+        "BACKEND": "config.storage.VercelBlobStorage",
+        "OPTIONS": {
+            "access": os.getenv("VERCEL_BLOB_ACCESS", "public").strip() or "public",
+        },
+    }
+elif media_bucket:
+    STORAGES["default"] = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "bucket_name": media_bucket,
+            "region_name": os.getenv("AWS_S3_REGION_NAME", "us-east-1"),
+            "endpoint_url": os.getenv("AWS_S3_ENDPOINT_URL") or None,
+            "default_acl": None,
+            "querystring_auth": True,
+            "file_overwrite": False,
+        },
+    }
+elif ON_VERCEL:
+    raise RuntimeError(
+        "Configure Vercel Blob (BLOB_READ_WRITE_TOKEN / BLOB_STORE_ID) or OJT_MEDIA_BUCKET on Vercel."
+    )
 
 LOGIN_URL = "/dashboard/login/"
 LOGIN_REDIRECT_URL = "/dashboard/"
@@ -187,5 +231,6 @@ SPECTACULAR_SETTINGS = {
 
 # Daily rendered hours cannot exceed this. A same-day time-out before time-in is rejected.
 MAX_DAILY_HOURS = 12
-MAX_UPLOAD_BYTES = 5 * 1024 * 1024
+MAX_UPLOAD_MB = 4 if ON_VERCEL else 5
+MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
 ALLOWED_ATTACHMENT_EXTENSIONS = {".pdf", ".png", ".jpg", ".jpeg", ".doc", ".docx"}

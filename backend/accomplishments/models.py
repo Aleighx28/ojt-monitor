@@ -41,7 +41,7 @@ class Accomplishment(models.Model):
 
 class Attachment(models.Model):
     accomplishment = models.ForeignKey(Accomplishment, on_delete=models.CASCADE, related_name="attachments")
-    file = models.FileField(upload_to=accomplishment_upload_path)
+    file = models.FileField(upload_to=accomplishment_upload_path, max_length=500)
     original_name = models.CharField(max_length=255)
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
